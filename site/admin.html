@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="icons/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="css/reset.css"><link rel="stylesheet" href="css/normalize.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/app.css"><title>Панель администратора — Культурный центр «Елизавета Мамонтова»</title><script src="js/script.js" defer></script><script src="js/common.js" defer></script><script src="js/auth.js" defer></script><script src="js/admin.js" defer></script></head><body data-access="admin"><div class="main-section">
+        <div class="main-section__nav-background"></div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="container main-section_nav-container">
+            <header class="site-header__brand">
+                <a href="index.html" aria-label="Культурный центр «Елизавета Мамонтова» — главная">
+                    <img src="icons/Logotip.svg" alt="Логотип культурного центра" class="header__logo">
+                </a>
+            </header>
+            <nav class="main-section__nav nav-menu">
+
+                <button class="nav-menu__close">×</button>
+
+                <ul class="nav-menu__list">
+                    <li class="nav-menu__list-item"><a href="index.html">Главная</a></li>
+                    <li class="nav-menu__list-item nav-menu__dropdown">
+                        <a href="#" class="nav-menu__link">Посетителям</a>
+                        <ul class="nav-menu__submenu">
+                            <li><a href="afisha.html">Афиша</a></li>
+                            <li><a href="clubs.html">Кружки и клубы</a></li>
+                            <li><a href="#">Услуги</a></li>
+                            <li><a href="#">Виртуальная экскурсия</a></li>
+                            <li><a href="#">Наш зал</a></li>
+                            <li><a href="records.html" data-auth-required>Мои записи</a></li>
+                            <li><a href="account.html" data-auth-required>Личный кабинет</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-menu__list-item"><a href="#">О нас</a></li>
+                    <li class="nav-menu__list-item"><a href="#">Контакты</a></li>
+                    <li class="nav-menu__list-item header__login-item"><a class="header__login" href="#login-modal" data-login-open>Войти</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header__actions">
+                <a href="#" class="header__icon">
+                    <img src="icons/visuallyImpaired.svg" alt="">
+                </a>
+                <a href="#" class="header__icon">
+                    <img src="icons/serch.svg" alt="">
+                </a>
+            </div>
+            
+            <div class="nav-overlay"></div>
+            
+        </div>
+    </div><main class="portal-page">
+  <section class="portal-container admin-page">
+    <div class="portal-heading">
+      <p class="eyebrow">Панель управления</p>
+      <h1>Личный кабинет администратора</h1>
+      <p id="admin-subtitle">Управление заявками, кружками, расписанием и пользователями культурного центра.</p>
+    </div>
+
+    <div class="admin-tabs" role="tablist" aria-label="Разделы панели">
+      <button class="admin-tab is-active" type="button" data-admin-tab="enrollments">Заявки</button>
+      <button class="admin-tab" type="button" data-admin-tab="clubs">Кружки</button>
+      <button class="admin-tab" type="button" data-admin-tab="lessons">Расписание</button>
+      <button class="admin-tab" type="button" data-admin-tab="users">Пользователи</button>
+    </div>
+
+    <!-- ЗАЯВКИ -->
+    <section class="admin-panel is-active" data-admin-panel="enrollments">
+      <form class="admin-filters" id="enrollment-filters">
+        <label>Поиск<input type="search" name="query" placeholder="Имя, почта или телефон"></label>
+        <label>Кружок<select name="club"><option value="">Все кружки</option></select></label>
+        <label>Статус
+          <select name="status">
+            <option value="">Все статусы</option>
+            <option>Новая</option><option>Подтверждена</option>
+            <option>Отклонена</option><option>Отменена</option><option>Отменена системой</option>
+          </select>
+        </label>
+        <label>Занятие с<input type="date" name="from"></label>
+        <label>Занятие по<input type="date" name="to"></label>
+        <button class="admin-button admin-button_ghost" type="reset">Сбросить</button>
+      </form>
+      <p class="admin-count" id="enrollment-count"></p>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Пользователь</th><th>Контакты</th><th>Кружок</th><th>Занятие</th><th>Подана</th><th>Статус</th><th>Действия</th></tr></thead>
+          <tbody id="admin-records"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- КРУЖКИ -->
+    <section class="admin-panel" data-admin-panel="clubs">
+      <form class="admin-form" id="club-form" novalidate>
+        <h2 id="club-form-title">Добавить кружок</h2>
+        <input type="hidden" name="id">
+        <div class="admin-form__grid">
+          <label class="admin-form__wide">Название<input name="name" maxlength="150" required></label>
+          <label>Направление<select name="directionId" required></select></label>
+          <label>Преподаватель<select name="teacherId" required></select></label>
+          <label>Возраст от, лет<input type="number" name="ageMin" min="0" max="100" required></label>
+          <label>Возраст до, лет<input type="number" name="ageMax" min="0" max="120" required></label>
+          <label>Длительность, мин<input type="number" name="duration" min="15" max="300" step="5" required></label>
+          <label>Мест в группе<input type="number" name="capacity" min="1" max="200" required></label>
+          <label>Стоимость занятия, ₽<input type="number" name="price" min="0" step="50" placeholder="Пусто — бесплатно"></label>
+          <label>Статус
+            <select name="status"><option>Доступен</option><option>Недоступен</option><option>Архивный</option></select>
+          </label>
+          <label class="admin-form__wide">Описание<textarea name="description" rows="3" required></textarea></label>
+        </div>
+        <div class="admin-form__actions">
+          <button class="admin-button" type="submit">Сохранить</button>
+          <button class="admin-button admin-button_ghost" type="reset">Очистить</button>
+          <p class="form-message" id="club-message" aria-live="polite"></p>
+        </div>
+      </form>
+      <form class="admin-filters" id="club-filters">
+        <label>Поиск<input type="search" name="query" placeholder="Название или преподаватель"></label>
+        <label>Направление<select name="direction"><option value="">Все направления</option></select></label>
+        <label>Статус<select name="status"><option value="">Все</option><option>Доступен</option><option>Недоступен</option><option>Архивный</option></select></label>
+      </form>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Название</th><th>Направление</th><th>Преподаватель</th><th>Возраст</th><th>Мест</th><th>Стоимость</th><th>Статус</th><th>Действия</th></tr></thead>
+          <tbody id="admin-clubs"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- РАСПИСАНИЕ -->
+    <section class="admin-panel" data-admin-panel="lessons">
+      <form class="admin-form" id="lesson-form" novalidate>
+        <h2 id="lesson-form-title">Добавить занятие</h2>
+        <input type="hidden" name="id">
+        <div class="admin-form__grid">
+          <label class="admin-form__wide">Кружок<select name="clubId" required></select></label>
+          <label>Аудитория<select name="roomId" required></select></label>
+          <label>Дата<input type="date" name="date" required></label>
+          <label>Начало<input type="time" name="start" required></label>
+          <label>Окончание<input type="time" name="end" required></label>
+          <label>Мест<input type="number" name="capacity" min="1" required></label>
+        </div>
+        <div class="admin-form__actions">
+          <button class="admin-button" type="submit">Сохранить</button>
+          <button class="admin-button admin-button_ghost" type="reset">Очистить</button>
+          <p class="form-message" id="lesson-message" aria-live="polite"></p>
+        </div>
+      </form>
+      <form class="admin-filters" id="lesson-filters">
+        <label>Кружок<select name="club"><option value="">Все кружки</option></select></label>
+        <label>Период
+          <select name="period"><option value="upcoming">Предстоящие</option><option value="past">Прошедшие</option><option value="">Все</option></select>
+        </label>
+        <label>Статус<select name="status"><option value="">Все</option><option>Запланировано</option><option>Перенесено</option><option>Отменено</option><option>Завершено</option></select></label>
+      </form>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Дата</th><th>Время</th><th>Кружок</th><th>Преподаватель</th><th>Ауд.</th><th>Занято</th><th>Статус</th><th>Действия</th></tr></thead>
+          <tbody id="admin-lessons"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ПОЛЬЗОВАТЕЛИ -->
+    <section class="admin-panel" data-admin-panel="users">
+      <form class="admin-filters" id="user-filters">
+        <label>Поиск<input type="search" name="query" placeholder="Имя, почта или телефон"></label>
+        <label>Роль<select name="role"><option value="">Все роли</option></select></label>
+      </form>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Пользователь</th><th>Контакты</th><th>Зарегистрирован</th><th>Роль</th><th>Статус</th></tr></thead>
+          <tbody id="admin-users"></tbody>
+        </table>
+      </div>
+    </section>
+<div class="admin-bottom"><a href="index.html">На главную</a><a href="#" id="admin-logout">Выйти</a></div>
+  </section>
+</main><footer class="footer">
+
+        <div class="footer__top-line"></div>
+
+        <div class="footer__container">
+
+            <div class="footer__contacts">
+
+                <div class="footer__item">
+                    <h3>Телефон:</h3>
+                    <p>+7 496 543-22-14</p>
+                </div>
+
+                <div class="footer__item">
+                    <h3>Почта:</h3>
+                    <p>centrmamontovoi@yandex.ru</p>
+                </div>
+
+                <div class="footer__item">
+                    <h3>Адрес:</h3>
+                    <p>
+                        Московская область, Сергиево-Посадский городской <br> округ, г. Хотьково, ул.Калинина, д.4-а
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer__socials">
+
+                <a href="#">
+                    <img src="icons/vk.svg" alt="">
+                </a>
+
+                <a href="#">
+                    <img src="icons/telegram.svg" alt="">
+                </a>
+
+                <a href="#">
+                    <img src="icons/ok.svg" alt="">
+                </a>
+
+            </div>
+
+        </div>
+
+        <button class="scroll-top" type="button" aria-label="Наверх">
+            <img src="icons/KnopkaNaverh.svg" alt="">
+        </button>
+
+    </footer>
+<div class="login-modal" id="login-modal" aria-hidden="true">
+  <div class="login-modal__backdrop" data-login-close></div>
+  <section class="login-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <button class="login-modal__close" type="button" aria-label="Закрыть окно" data-login-close>×</button>
+    <form class="login-modal__form" id="header-login-form">
+      <h2 id="login-modal-title">Вход в аккаунт</h2>
+      <label class="login-modal__field">Электронная почта
+        <input type="email" name="email" placeholder="Введите электронную почту" autocomplete="email" required>
+      </label>
+      <label class="login-modal__field">Пароль
+        <span class="login-modal__password">
+          <input type="password" name="password" placeholder="Введите пароль" autocomplete="current-password" required>
+          <button type="button" class="login-modal__eye" aria-label="Показать пароль" title="Показать пароль">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </span>
+      </label>
+      <div class="login-modal__options">
+        <label class="login-modal__remember"><input type="checkbox" name="remember"> <span>Запомнить меня</span></label>
+        <a href="#" class="login-modal__forgot">Забыли пароль?</a>
+      </div>
+      <p class="login-modal__message" aria-live="polite"></p>
+      <button type="submit" class="login-modal__submit">Войти</button>
+      <div class="login-modal__separator"></div>
+      <p class="login-modal__register">Нет аккаунта? <a href="#register-modal" data-register-open>Зарегистрироваться</a></p>
+    </form>
+  </section>
+</div>
+
+
+<div class="register-modal" id="register-modal" aria-hidden="true">
+  <div class="register-modal__backdrop" data-register-close></div>
+  <section class="register-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="register-modal-title">
+    <button class="register-modal__close" type="button" aria-label="Закрыть окно" data-register-close>×</button>
+    <form class="register-modal__form" id="header-register-form">
+      <h2 id="register-modal-title">Регистрация</h2>
+      <div class="register-modal__grid">
+        <label class="register-modal__field">Имя
+          <input name="firstName" placeholder="Введите имя" autocomplete="given-name" required>
+        </label>
+        <label class="register-modal__field">Фамилия
+          <input name="lastName" placeholder="Введите фамилию" autocomplete="family-name" required>
+        </label>
+      </div>
+      <label class="register-modal__field register-modal__field_full">Электронная почта
+        <input type="email" name="email" placeholder="Введите электронную почту" autocomplete="email" required>
+      </label>
+      <div class="register-modal__grid">
+        <label class="register-modal__field">Номер телефона
+          <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+        </label>
+        <label class="register-modal__field">Дата рождения
+          <input type="date" name="birthday" placeholder="ДД.ММ.ГГГГ">
+        </label>
+      </div>
+      <div class="register-modal__grid">
+        <label class="register-modal__field">Пароль
+          <span class="register-modal__password">
+            <input type="password" name="password" minlength="6" placeholder="Придумайте пароль" autocomplete="new-password" required>
+            <button type="button" class="register-modal__eye" aria-label="Показать пароль">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <label class="register-modal__field">Пароль
+          <span class="register-modal__password">
+            <input type="password" name="confirm" minlength="6" placeholder="Повторите пароль" autocomplete="new-password" required>
+            <button type="button" class="register-modal__eye" aria-label="Показать пароль">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+      </div>
+      <label class="register-modal__consent">
+        <input type="checkbox" name="consent" required>
+        <span>Я согласен(на) на <a href="#" class="register-modal__policy">обработку персональных данных</a></span>
+      </label>
+      <p class="register-modal__message" aria-live="polite"></p>
+      <button type="submit" class="register-modal__submit">Зарегистрироваться</button>
+      <div class="register-modal__separator"></div>
+      <p class="register-modal__login">Уже есть аккаунт? <a href="#login-modal" data-switch-to-login>Войти</a></p>
+    </form>
+  </section>
+</div>
+
+</body></html>

@@ -1,0 +1,2079 @@
+*
+    box-sizing: border-box
+    margin: 0
+    padding: 0
+
+@font-face
+    font-family: CormorantInfant
+    font-weight: 700
+    font-style: normal
+    src: url("../fonts/CormorantInfant-Bold.woff2") format("woff2") 
+@font-face
+    font-family: ElMessiri
+    font-weight: 700
+    font-style: normal
+    src: url("../fonts/ElMessiri-Regular.woff2") format("woff2") 
+@font-face
+    font-family: Lora
+    font-weight: 400
+    font-style: normal
+    src: url("../fonts/Lora-Regular.woff2") format("woff2") 
+@font-face
+    font-family: Inter
+    font-weight: 700
+    font-style: normal
+    src: url("../fonts/Inter-Bold.woff2") format("woff2") 
+@font-face
+    font-family: Inter
+    font-weight: 200
+    font-style: normal
+    src: url("../fonts/Inter-ExtraLight.woff2") format("woff2") 
+@font-face
+    font-family: Inter
+    font-weight: 300
+    font-style: normal
+    src: url("../fonts/Inter-Light.woff2") format("woff2") 
+@font-face
+    font-family: Inter
+    font-weight: 500
+    font-style: normal
+    src: url("../fonts/Inter-Medium.woff2") format("woff2") 
+@font-face
+    font-family: Inter
+    font-weight: 400
+    font-style: normal
+    src: url("../fonts/Inter-Regular.woff2") format("woff2") 
+
+$color-beige: #FFF6E6
+$color-light-orange: #FFE6D7
+$color-white:#FFFFFF
+$color-grey: #686868
+$color-light-grey: #9C9C9C
+$color-dark-blue: #07445F
+$color-blue: #096087
+$color-light-blue: #5E97FF
+$color-sky: #ABC8FF
+$color-turquoise: #1A949F
+$color-light-turquoise: #61DFEA
+$color-yellow: #E0B964
+$color-brown: #8C7453
+$color-gray-red: #896C68
+$color-red: #671723
+$color-light-red: #942737
+
+body
+    background-color: $color-beige
+
+html,
+body
+    overflow-x: clip
+
+// button:active
+//     background-color: $color-light-red
+//     color: $color-white
+
+.container
+    max-width: 1140px
+    margin: 0 auto
+.main-section
+    &__nav-background
+        width: 100%
+        height: 127px
+        left: 0
+        top: 0
+        position: absolute
+        z-index: -2
+        background: $color-blue
+    &_nav-container
+        display: flex
+        justify-content: space-between
+        align-items: end
+        height: 99px
+
+.nav-menu
+    margin-bottom: 8px
+    &__list
+        display: flex
+        align-items: center
+        gap: 40px
+    &__list-item
+        color: $color-white
+        font-family: Inter
+        font-weight: 300
+        font-size: 29px
+        a
+            color: $color-white
+            text-decoration: none
+    &__dropdown
+        position: relative
+    &__submenu
+        display: none
+        position: absolute
+        top: 80px
+        left: -40px
+        width: 318px
+        padding: 8px 44px 40px 48px
+        background: $color-blue
+        z-index: 40
+    &__link
+        &_active
+            font-weight: 500
+            margin-left: -4.5px
+
+.header__logo-mobile
+    display: none
+
+.nav-menu__dropdown.active .nav-menu__submenu
+    top: 79px
+    display: flex
+    flex-direction: column
+    gap: 40px
+    line-height: 35px
+    box-shadow: 0 32px 30px #00000070
+
+.nav-menu__dropdown.active .nav-menu__link
+    font-weight: 500
+    margin-left: -4.5px
+    &_icon
+        a
+            margin-left: 0
+
+
+.culture-section
+    margin-top: 28px
+    overflow: hidden
+    &__container 
+        display: grid
+        grid-template-columns: 1fr 420px
+        gap: 24px
+        max-width: 1440px
+        margin: 0 auto
+    &__left 
+        position: absolute
+        display: flex
+        flex-direction: column
+    &__main-image
+        display: block
+        width: 744px
+        height: 837.13px
+    &__content
+        position: relative
+        margin-top: -2px
+        width: 100%
+        z-index: 10
+        background: $color-brown
+        padding: 54.89px 72px
+    &__title 
+        font-family: CormorantInfant
+        margin-left: 68px
+        margin-bottom: 39.22px
+        color: $color-white
+        font-size: 61px
+        line-height: 74px
+    &__right 
+        position: absolute
+        height: 1131px
+        margin-right: 24px
+        margin-left: 768px
+        overflow: hidden
+        pointer-events: none
+        user-select: none
+        &::before
+            content: ''
+            position: absolute
+            top: 0
+            left: 0
+            right: 0
+            height: 150px
+            z-index: 1
+            pointer-events: none
+            background: linear-gradient(
+                to bottom,
+                $color-beige 0%,
+                rgba(242,237,227,.95) 20%,
+                rgba(242,237,227,0) 100%
+            )
+        &::after
+            content: ''
+            position: absolute
+            bottom: 0
+            left: 0
+            right: 0
+            height: 220px
+            z-index: 1
+            pointer-events: none
+            background: linear-gradient(
+                to top,
+                $color-beige 0%,
+                rgba(242,237,227,.95) 20%,
+                rgba(242,237,227,0) 100%
+            )
+    &__slider 
+        display: flex
+        flex-direction: column
+        gap: 24px
+        animation: moveDown 35s linear infinite
+        width: 648px
+        img 
+            display: block
+            object-fit: cover
+    
+@keyframes moveDown 
+    0% 
+        transform: translateY(-50%)
+    100% 
+        transform: translateY(0)
+
+
+.events
+    margin-top: 1199px
+    &__viewport
+        overflow: hidden
+        width: 100%
+    &__container
+        max-width: 1440px
+        margin: 0 auto
+    &__header
+        margin-bottom: 40px
+    &__title
+        width: 650px
+        height: 90px
+        background: $color-gray-red
+        border-radius: 0 158px 158px 0
+        color: $color-white
+        font-size: 40px
+        font-family: ElMessiri
+        display: flex
+        justify-content: center
+        align-items: center
+    &__slider
+        position: relative
+    &__track
+        display: flex
+        gap: 30px
+        transition: transform .5s ease
+        margin-left: -156px
+    &__arrow
+        position: absolute
+        top: 50%
+        transform: translateY(-50%)
+        width: 80px
+        height: 80px
+        border: none
+        background: rgba(255, 255, 255, 0)
+        cursor: pointer
+        z-index: 20
+        &_left
+            left: 30px
+        &_right
+            right: 30px
+
+.event-card
+    flex: 0 0 565px
+    position: relative
+    overflow: hidden
+    img
+        width: 565px
+        height: 534px
+        object-fit: cover
+        object-position: center center
+        display: block
+    &__overlay
+        position: absolute
+        left: 0
+        right: 0
+        bottom: 0
+        height: 180px
+        background: linear-gradient(
+            to top,
+            rgba(0,0,0,.85),
+            rgba(0,0,0,0)
+        )
+    &__title
+        font-family: Inter
+        font-weight: 300
+        position: absolute
+        left: 10px
+        right: 10px
+        bottom: 28px
+        color: $color-white
+        font-size: 40px
+        text-align: center
+
+
+.about
+    padding: 184px 0 166px 1px 
+    position: relative
+    overflow: hidden
+    p
+        font-family: Inter
+        font-weight: 400
+        font-size: 28px
+        line-height: 35px
+    &__container
+        max-width: 1140px
+        margin: 0 auto
+        position: relative
+    &__header
+        width: 447px
+        height: 85px
+        background: $color-turquoise
+        border-radius: 0 45px 45px 0
+        display: flex
+        align-items: center
+        justify-content: center
+        margin-bottom: 8px
+        margin-left: -150px
+    &__title
+        font-family: ElMessiri
+        font-size: 40px
+        color: $color-white
+    &__content
+        display: flex
+        justify-content: space-between
+        align-items: flex-start
+        margin-bottom: 31px
+    &__text
+        width: 565px
+        height: 534px
+        margin: 15px 15px 15px 0
+        p
+            margin-bottom: 30px
+    &__image-wrapper
+        width: 595px
+        height: 564px
+        padding: 15px
+        background: $color-blue
+    &__image
+        width: 565px
+        height: 534px
+    &__bottom-text
+        width: 1161px
+        height: 269px
+        margin: 0 auto
+    &__star
+        position: absolute
+        z-index: -1
+        pointer-events: none
+        &_1
+            width: 644.53px
+            position: absolute
+            top: -166px
+            right: -258px
+            z-index: -1
+            transform: rotate(-72.3deg)
+        &_2
+            width: 395.96px
+            left: -347px
+            bottom: 103px
+            transform: rotate(-5.5deg)
+        &_3
+            width: 361px
+            right: -327px
+            bottom: -38px
+            transform: rotate(-6.4deg)
+
+
+.center-info
+    position: relative
+    &__bg
+        position: absolute
+        left: 0
+        right: 0
+        top: 208px
+        height: 432px
+        background: $color-blue
+        z-index: 1
+    &__container
+        max-width: 1140px
+        margin: 0 auto
+        position: relative
+        z-index: 2
+    &__lines
+        position: absolute
+        left: -150px
+        top: 18px
+        width: 130px
+        height: auto
+    &__title
+        font-family: ElMessiri
+        font-size: 40px
+        margin-bottom: 16px
+        line-height: 63px
+    &__content
+        display: flex
+        align-items: center
+    &__image-wrapper
+        width: 595px
+        height: 564px
+        background: $color-blue
+        padding: 15px
+    &__image
+        width: 565px
+        height: 534px
+        object-fit: cover
+    &__text-block
+        color: $color-white
+        padding: 18px 0 18px 15px
+        width: 1440px
+        height: 432px
+        p
+            font-family: Inter
+            font-weight: 400
+            font-size: 28px
+            line-height: 35px
+            margin-bottom: 40px
+    &__btn
+        width: 367px
+        height: 68px
+        border: none
+        cursor: pointer
+        border-radius: 22px
+        background: $color-red
+        color: $color-light-orange
+        font-family: Lora
+        font-size: 28px
+        display: flex
+        align-items: center
+        justify-content: center
+        &:active
+            background-color: $color-light-red
+            color: $color-white
+
+.memory
+    position: relative
+    padding: 137px 0
+    &__bg
+        position: absolute
+        left: 0
+        right: 0
+        top: 230px
+        height: 421px
+        background: $color-gray-red
+        z-index: 1
+    &__container
+        max-width: 1140px
+        margin: 0 auto
+        position: relative
+        z-index: 2
+    &__lines
+        position: absolute
+        left: -150px
+        top: -19px
+        width: 130px
+        height: auto
+    &__title
+        font-family: ElMessiri
+        font-size: 40px
+        margin-bottom: 23px
+    &__content
+        display: flex
+        align-items: flex-start
+    &__text
+        font-family: Inter
+        font-weight: 400
+        color: $color-white
+        padding: 18px 15px 18px 0
+        font-size: 28px
+        line-height: 35px
+        margin-top: 47px
+    &__image-wrapper
+        width: 595px
+        height: 564px
+        position: relative
+    &__flower
+        position: absolute
+        top: -155px
+        right: -99px
+        width: 285px
+        z-index: 3
+    &__image
+        width: 565px
+        height: 534px
+        border: 12px solid $color-gray-red
+        display: block
+    &__btn
+        width: 367px
+        height: 68px
+        border: none
+        cursor: pointer
+        border-radius: 22px
+        background: $color-red
+        color: $color-light-orange
+        font-family: Lora
+        font-size: 28px
+        display: flex
+        align-items: center
+        justify-content: center
+        margin-top: 15px
+        margin-left: 194px
+        &:active
+            background-color: $color-light-red
+            color: $color-white
+
+
+.feedback
+    padding: 122px 0 237px
+    position: relative
+    &__container
+        max-width: 1140px
+        margin: 0 auto
+        border: 10px solid $color-red
+        background: $color-white
+        position: relative
+        z-index: 2
+    &__content
+        display: flex
+        height: 473px
+    &__text
+        font-family: Inter
+        padding: 48px 69px 146px
+        h2
+            font-size: 28px
+            line-height: 1.25
+            font-weight: 700
+            margin-bottom: 80px
+        p
+            font-size: 28px
+            margin-bottom: 50px
+    &__btn
+        width: 298px
+        height: 68px
+        border: none
+        border-radius: 22px
+        font-family: Lora
+        background: $color-red
+        color: $color-light-orange
+        font-size: 28px
+        cursor: pointer
+        &:active
+            background-color: $color-light-red
+            color: $color-white
+    &__star
+        position: absolute
+        z-index: 1
+        &_1
+            width: 350px
+            left: 4px
+            bottom: 106px
+        &_2
+            width: 235.45px
+            right: 45px
+            top: 17px
+
+
+.footer
+    background: $color-blue
+    padding-bottom: 98px
+    position: relative
+    &__top-line
+        width: 100%
+        height: 13px
+        background: $color-dark-blue
+        margin-bottom: 54px
+    &__container
+        max-width: 1140px
+        margin: 0 auto
+        display: flex
+        justify-content: space-between
+        align-items: flex-start
+    &__contacts
+        display: flex
+        gap: 40px 148px
+        flex-wrap: wrap
+    &__item
+        color: $color-white
+        h3
+            font-family: Inter
+            font-size: 28px
+            font-weight: 700
+            margin-bottom: 13px
+        p
+            font-family: Inter
+            font-size: 28px
+            font-weight: 300
+            line-height: 35px
+    &__socials
+        display: flex
+        gap: 30px
+        margin-top: 116px
+        a
+            width: 69px
+            height: 69px
+            border-radius: 22px
+            background: $color-turquoise
+            display: flex
+            align-items: center
+            justify-content: center
+
+.scroll-top
+    position: fixed
+    right: 46px
+    bottom: 46px
+    opacity: 0
+    visibility: hidden
+    border: none
+    background: none
+    font-size: 26px
+    cursor: pointer
+    z-index: 100
+    transform: translateY(20px)
+    transition: .3s all
+    &_active
+        opacity: 1
+        visibility: visible
+        transform: translateY(0)
+
+
+
+.afisha-tabs
+    margin-top: 84px
+    margin-bottom: 102px
+    &__container
+        width: 1160px
+        height: 89px
+        margin: 0 auto
+        background-color: $color-gray-red
+        border-radius: 125px
+        display: flex
+        align-items: center
+        gap: 311px
+        padding-left: 99px
+    &__item
+        position: relative
+        color: $color-beige
+        text-decoration: none
+        font-family: Inter
+        font-weight: 400
+        font-size: 29px
+        transition: .3s
+        &:hover
+            opacity: .8
+    &__item_active
+        color: $color-white
+        &::after
+            content: ''
+            position: absolute
+            left: 0
+            bottom: -10px
+            width: 100%
+            height: 4px
+            background-color: $color-white
+
+
+.movies
+    max-width: 1140px
+    margin: 0 auto
+
+.movie-card
+    display: flex
+    gap: 30px
+    position: relative
+    margin-bottom: 100px
+    &__content
+        display: flex
+        flex-direction: column
+        max-width: 600px
+    &__title
+        font-family: ElMessiri
+        font-weight: 700
+        font-size: 48px
+        line-height: 116%
+        margin-top: 56px
+    &__text
+        font-family: Inter
+        font-weight: 400
+        font-size: 29px
+        line-height: 35px
+        margin-top: 16px
+    &__link
+        text-decoration: none
+        color: inherit
+        display: block
+        &:hover
+            cursor: pointer
+    &__btn
+        position: absolute
+        bottom: 60px
+        width: 297px
+        height: 68px
+        border: none
+        border-radius: 22px
+        background: $color-red
+        color: $color-light-orange
+        font-family: Lora
+        font-size: 29px
+        cursor: pointer
+        &:active
+            background-color: $color-light-red
+            color: $color-white
+    &__star
+        position: absolute
+        z-index: -10
+        &_left
+            top: 5px
+            width: 635.58px
+            right: 821px
+            transform: rotate(-6.3deg)
+        &_right
+            top: 146px
+            right: -328px
+            width: 361px
+            transform: rotate(-6.3deg)
+
+
+.pagination
+    width: 656px
+    height: 97px
+    margin: 120px auto 100px auto
+    background: $color-gray-red
+    border-radius: 132px
+    display: flex
+    align-items: center
+    &__arrow
+        background: none
+        border: none
+        cursor: pointer
+        &_left
+            margin-left: 46px
+        &_right
+            margin-right: 46px
+    &__page
+        padding: 0 62.6px
+        background: none
+        border: none
+        font-family: Inter
+        font-weight: 400
+        font-size: 29px
+        color: $color-beige
+        cursor: pointer
+        &_active
+            font-weight: 700
+            color: $color-white
+            text-underline-offset: 8px
+
+
+
+.film-card
+    margin-top: 112px
+    display: flex
+    flex-direction: column
+    align-items: center
+    &__poster
+        width: 466px
+        height: 666px
+    &__wrapper
+        width: 1220px
+        padding: 30px
+        border: 10px solid $color-red
+        display: flex
+        gap: 30px
+        background: $color-white
+    &__header
+        display: flex
+        justify-content: space-between
+    &__title
+        font-family: ElMessiri
+        font-size: 48px
+        font-weight: 700
+        margin: 12px 0 22px
+    &__age
+        width: 60px
+        height: 60px
+        border: 3px solid $color-grey
+        border-radius: 18px
+        display: flex
+        justify-content: center
+        align-items: center
+        font-family: Inter
+        font-weight: 300
+        font-size: 29px
+        color: $color-grey
+    &__text-wrapper
+        position: relative
+    &__description
+        font-family: Inter
+        font-size: 29px
+        line-height: 35px
+        max-height: 540px
+        overflow: hidden
+    &__description::after
+        content: ""
+        position: absolute
+        left: 0
+        right: 0
+        bottom: 0
+        height: 147px
+        background: linear-gradient(
+            to bottom,
+            rgba(244,240,228,0),
+            #ffffffe4,
+            #ffffff,
+            #ffffff
+        )
+        pointer-events: none
+    &__expand
+        position: relative
+        z-index: 5
+        left: 0
+        bottom: 0
+        display: flex
+        align-items: center
+        gap: 10px
+        margin-top: 15px
+        border: none
+        background: none
+        cursor: pointer
+        font-family: Inter
+        font-weight: 200
+        font-size: 28px
+        cursor: pointer
+    &__bottom
+        margin-top: 29px
+        display: flex
+        flex-direction: column
+        align-items: center
+        gap: 44px
+    &__rating
+        display: flex
+        align-items: center
+        gap: 30px
+        margin-left: 285px
+    &__rating-text
+        font-family: Inter
+        font-size: 29px
+        font-weight: 500
+        margin-right: 22px
+    &__stars
+        display: flex
+    &__star
+        font-size: 47px
+        color: $color-grey
+        &_active
+            color: $color-yellow
+    &__score
+        font-family: Inter
+        font-size: 29px
+    &__btn
+        bottom: 60px
+        width: 297px
+        height: 68px
+        border: none
+        border-radius: 22px
+        background: $color-red
+        color: $color-light-orange
+        font-family: Lora
+        font-size: 29px
+        cursor: pointer 
+        &:active
+            background-color: $color-light-red
+            color: $color-white         
+
+.film-card_expanded
+    .film-card__description
+        max-height: 3000px
+    .film-card__description::after
+        display: none
+
+
+.film-info
+    max-width: 1140px
+    margin: 81px auto
+    padding: 40px
+    background: $color-white
+    border: 10px solid $color-gray-red
+    border-radius: 38px
+    &__row
+        display: grid
+        grid-template-columns: 260px 1fr
+        align-items: start
+        column-gap: 196px
+        &:not(:last-child)
+            margin-bottom: 46px
+    &__label
+        width: 300px
+        display: flex
+        align-items: center
+        gap: 12px
+        font-family: Inter
+        font-size: 29px
+        font-weight: 500
+    &__value
+        font-family: Inter
+        font-size: 29px
+        &_multiple
+            display: flex
+            gap: 73px
+
+
+.film-trailer
+    max-width: 1041px
+    position: relative
+    margin: 151px 199.87px 84px 199.87px
+    &__wrapper
+        position: relative
+        border: 10px solid $color-red
+        background: $color-white
+        padding: 40px
+    &__title
+        position: absolute
+        top: -80px
+        left: 50%
+        transform: translateX(-50%)
+        min-width: 364px
+        height: 80px
+        display: flex
+        justify-content: center
+        align-items: end
+        background: $color-white
+        border: 10px solid $color-red
+        border-bottom: none
+        font-family: ElMessiri
+        font-size: 40px
+        font-weight: 700
+    &__video
+        display: flex
+        justify-content: flex-start
+        height: 541px
+        img
+            width: 100%
+            max-width: 1120px
+    &__play
+        position: absolute
+        margin-top: 228px
+        margin-left: 439px
+        border: none
+        background: transparent
+        cursor: pointer
+    &__star
+        position: absolute
+        width: 502.47px
+        z-index: -1
+        &_left
+            left: -253px
+            top: 50%
+            transform: translateY(-50%)
+        &_right
+            right: -253px
+            top: 50%
+            transform: translateY(-50%) rotate(180deg)
+
+
+.film-team
+    max-width: 1140px
+    margin: 84px auto 
+    &__wrapper
+        background: $color-white
+        border: 10px solid $color-red
+        padding: 40px 
+        position: relative
+    &__director,
+    &__cast
+        display: inline-block
+        vertical-align: top
+    &__cast
+        margin-left: 55px
+    &__divider
+        position: absolute
+        top: 124px
+        left: 205px
+        width: 2px
+        height: 130px
+        background: $color-grey
+    &__title
+        font-family: Inter
+        font-size: 29px
+        font-weight: 500
+        margin-bottom: 40px
+    &__actors
+        display: flex
+        gap: 34px
+    &__person
+        display: flex
+        flex-direction: column
+        align-items: center
+        text-align: center
+        img
+            border-radius: 50%
+            object-fit: cover
+            margin-bottom: 20px
+        span
+            font-family: Inter
+            font-size: 24px
+            line-height: 29px
+    &__more
+        display: inline-block
+        color: black
+        margin-top: 46px
+        font-family: Inter
+        font-size: 29px
+        font-weight: 300
+        text-decoration: none
+
+
+.film-schedule
+    position: relative
+    width: fit-content
+    margin: 84px auto 117px
+    &__wrapper
+        width: 625px
+        height: 888px
+        background: $color-white
+        border: 10px solid $color-gray-red
+        border-radius: 32px
+        display: flex
+        flex-direction: column
+        align-items: center
+        justify-content: center
+        position: relative
+        z-index: 2
+    &__title
+        font-family: ElMessiri
+        font-size: 48px
+        font-weight: 700
+        margin-bottom: 60px
+    &__day
+        font-family: Inter
+        font-weight: 400
+        margin-bottom: 40px
+        text-align: center
+    &__date
+        font-size: 29px
+        margin-bottom: 46px
+    &__sessions
+        display: flex
+        justify-content: center
+        gap: 70px
+    &__session
+        display: flex
+        flex-direction: column
+        align-items: center
+    &__time
+        font-size: 40px
+    &__price
+        font-family: Inter
+        font-size: 24px
+        color: $color-light-grey
+    &__btn
+        margin-top: 51px
+        width: 366px
+        height: 68px
+        border: none
+        border-radius: 22px
+        background: $color-red
+        color: $color-light-orange
+        font-family: Lora
+        font-size: 29px
+        cursor: pointer
+        &:active
+            background-color: $color-light-red
+            color: $color-white
+    &__decor
+        position: absolute
+        top: 0
+        height: 100%
+        z-index: 1
+        &_left
+            left: -80px
+        &_right
+            right: -80px
+
+
+// окно
+// .ticket-modal
+//     position: fixed
+//     inset: 0
+//     background: rgba(0, 0, 0, 0.765)
+//     display: none
+//     justify-content: center
+//     align-items: center
+//     z-index: 100
+//     &_active
+//         display: flex
+//     &__window
+//         width: 962px
+//         background: $color-white
+//     &__header
+//         background: $color-blue
+//         color: $color-white
+//         padding: 34px
+//         display: flex
+//         justify-content: center
+//         align-items: center
+//         position: relative
+//     &__back
+//         position: absolute
+//         left: 30px
+//         background: none
+//         border: none
+//         cursor: pointer
+//         display: none
+//         &_active
+//             display: block
+//     &__title
+//         font-family: ElMessiri
+//         font-size: 48px
+//     &__close
+//         position: absolute
+//         right: 33.64px
+//         background: none
+//         border: none
+//         color: $color-white
+//         font-size: 40px
+//         cursor: pointer
+//     &__body
+//         padding: 46px 69px 30px
+//     &__subtitle
+//         font-family: Inter
+//         font-size: 29px
+//         margin-bottom: 32px
+//     &__month
+//         font-family: Inter
+//         font-weight: 200
+//         font-size: 29px
+//         margin-left: 24px
+//     &__dates,
+//     &__times
+//         display: flex
+//         justify-content: center
+//         margin: 25px 0
+//         gap: 58px
+//     &__date,
+//     &__time
+//         font-family: Inter
+//         border: none
+//         background: $color-turquoise
+//         color: $color-white
+//         cursor: pointer
+//     &__date
+//         border-radius: 25px
+//         width: 87px
+//         height: 109px
+//         font-size: 29px
+//         margin-bottom: 32px
+//     &__time
+//         border-radius: 20px
+//         padding: 10px 15px
+//         font-size: 32px
+//         margin: 11px 0
+//     &__date_active,
+//     &__time_active
+//         color: #000
+//         background: $color-light-turquoise
+//     &__next
+//         margin-left: auto
+//         display: block
+//         background: $color-red
+//         color: $color-beige
+//         border: none
+//         border-radius: 22px
+//         padding: 16px 43px
+//         font-size: 28px
+//         cursor: pointer
+//         &:active
+//             background-color: $color-light-red
+//             color: $color-white
+//     &__pay
+//         background: $color-red
+//         color: $color-beige
+//         border: none
+//         border-radius: 22px
+//         padding: 16px 26px
+//         font-size: 29px
+//         cursor: pointer
+//         display: block
+//         margin-top: 45px
+//         margin-left: 556px
+//         &:hover
+//             background: $color-light-red
+//             color: $color-white
+//     &__footer
+//         background: $color-light-grey
+//         padding: 30px 69px
+//         display: flex
+//         justify-content: space-between
+//         font-family: Inter
+//         font-weight: 300
+//         font-size: 20px
+//         line-height: 24px
+//         a
+//             color: #000
+
+
+// .ticket-modal__step
+//     display: none
+
+// .ticket-modal__step_active
+//     display: block
+
+
+// .hall
+//     margin-top: 30px
+//     display: flex
+//     flex-direction: column
+//     align-items: center
+//     &__screen
+//         position: relative
+//     &__rows
+//         display: flex
+//         flex-direction: column
+//         gap: 8px
+//     &__row
+//         display: flex
+//         align-items: center
+//         justify-content: center
+//         gap: 6px
+//     &__aisle
+//         width: 40px
+//         flex-shrink: 0
+//     &__number
+//         font-family: Inter
+//         font-weight: 300
+//         font-size: 20px
+//         text-align: center
+//     &__seat
+//         width: 22px
+//         height: 22px
+//         border: none
+//         border-radius: 50%
+//         background: $color-sky
+//         cursor: pointer
+//         padding: 0
+//         &_blue
+//             background: $color-light-blue
+//         &_selected
+//             background: $color-light-red
+//         &_busy
+//             background: $color-grey
+//             cursor: default
+//     &__gap
+//         width: 90px
+
+// .hall__row_bottom .hall__aisle
+//     width: 24px
+//     flex-shrink: 0
+
+// .hall__seat_side:first-child 
+//     margin-right: 55px
+
+// .hall__seat_side:last-child 
+//     margin-left: 55px
+
+// .hall__number_zero:first-of-type
+//     position: absolute
+//     margin-right: 836px
+//     margin-bottom: 15px
+
+// .hall__number_zero:last-of-type
+//     position: absolute
+//     margin-left: 836px
+//     margin-bottom: 15px
+
+
+
+.nav-menu__close,
+.nav-overlay
+    display: none
+
+.header__actions
+    display: none
+
+
+
+@media (max-width: 768px)
+
+    .container,
+    .about__container,
+    .center-info__container,
+    .memory__container,
+    .footer__container
+        width: 100%
+        max-width: 100%
+        padding: 0 30px
+        box-sizing: border-box
+
+
+    .header
+        &__logo-full
+            display: none
+        &__logo-mobile
+            display: block
+
+    .hamburger
+        display: flex
+        position: absolute
+        top: 18px
+        right: 30px
+        flex-direction: column
+        gap: 7px
+        z-index: 100
+        span
+            width: 27px
+            height: 4px
+            background: $color-white
+
+    .nav-menu
+        margin: 0
+        &__list
+            gap: 33px
+            margin-right: 60px
+
+    .main-section
+        &_nav-container
+            margin-top: 11px
+            max-height: 40px
+            display: flex
+            align-items: center
+            justify-content: space-between
+        &__nav-background 
+            height: 63px
+
+
+        .nav-menu
+            position: fixed
+            top: 63px
+            left: -420px
+            width: 271px
+            height: 100%
+            background: $color-blue
+            z-index: 1000
+            overflow-y: auto
+            transition: .3s
+            &_active
+                top: 63px
+                left: 0
+            &__list
+                display: flex
+                flex-direction: column
+                margin-top: 100px
+                top: 74px
+                align-items: start
+                margin: 0
+                gap: 0
+                a
+                    display: block
+                    padding: 23px 45px
+                    color: $color-white
+                    font-size: 28px
+                    text-decoration: none
+
+            &__list-item
+                border-top: 1px solid rgb(255, 255, 255)
+            &__list-item:first-child
+                padding-left: 5px
+            &__list-item:last-child
+                border-bottom: 1px solid rgb(255, 255, 255)
+
+            &__list-item_icon
+                display: none
+
+            &__list-item > a
+                padding: 23px 0 23px 30px
+                font-size: 20px
+                font-weight: 300
+                width: 271px
+
+            &__close
+                top: 28px
+                right: -36px
+                width: 36px
+                height: 36px
+                position: fixed
+                top: 45px
+                left: 277px
+                z-index: 1002
+                background: none
+                border: none
+                font-size: 80px
+                color: $color-white
+                transform: translateX(-40px)
+                transition: .3s
+                opacity: 0
+                visibility: hidden
+                pointer-events: none
+                &_active
+                    transform: translateX(0)
+                    opacity: 1
+                    visibility: visible
+                    pointer-events: auto
+
+        .nav-menu__dropdown.active .nav-menu__link
+            margin-left: 0
+        .nav-menu__dropdown.active .nav-menu__submenu
+            top: 57px
+            margin: 0
+            padding: 0 0 20px 0
+            gap: 10px
+            box-shadow: none
+
+        .nav-menu__submenu li a
+            padding: 0 0 0 70px
+            font-size: 16px
+
+        .nav-menu__close,
+        .nav-overlay
+            display: block
+
+        .nav-overlay
+            width: 100%
+            position: fixed
+            margin-top: 63px
+            inset: 0
+            background: rgba(0,0,0,.5)
+            opacity: 0
+            visibility: hidden
+            transition: .3s
+            z-index: 999
+            &_active
+                opacity: 1
+                visibility: visible
+
+        .header__actions
+            display: block
+            display: flex
+            gap: 33px
+            margin-right: 60px
+            img
+                width: 34px
+                
+        .main-section
+            position: relative
+            z-index: 1003
+
+
+
+    .culture-section
+        margin-top: 12px
+        &__container
+            display: flex
+            padding: 0
+        &__main-image
+            width: 385px
+            height: 433.19px
+            object-fit: cover
+            display: block
+        &__slider
+            display: flex
+            flex-direction: column
+            gap: 10px
+            overflow: hidden
+            img
+                width: 363px
+                height: 100%
+                object-fit: cover
+                display: block
+        &__content
+            padding: 24px 45px 0 75px
+        &__title
+            font-size: 32px
+            line-height: 39px
+        &__right
+            margin-top: 1px
+            margin-left: 395px
+            height: 570px
+            &::before
+                width: 363px
+                height: 86px
+            &::after
+                width: 363px
+                height: 86px
+
+
+    .events
+        margin-top: 607px
+        img
+            width: 46px
+            height: 46px
+        &__slider
+            padding: 0
+        &__track
+            gap: 12px
+        &__title
+            height: 42px
+            width: 337px
+            padding: 6px 83px 5px 75px
+            font-size: 20px
+
+    .event-card
+        flex: 0 0 346px
+        right: -98px
+        &__title
+            font-size: 20px
+        img
+            width: 346.21px
+            height: 327.22px
+
+
+    .about
+        padding: 49px 0
+        p
+            margin-bottom: 12px
+            font-size: 16px
+            line-height: 19px
+        &__header
+            width: 210px
+            height: 43px
+            margin-left: -31px
+            margin-bottom: 49px
+        &__title
+            font-size: 20px
+        &__content
+            display: flex
+            align-items: flex-start
+            margin: 0
+        &__text
+            margin: 7px 15.36px 7px 45px 
+            height: 264px
+        &__image-wrapper
+            margin-right: 45px
+            padding: 7.21px
+            width: 286px
+            height: 271.1px
+        &__image
+            width: 271.58px
+            height: 256.68px
+        &__bottom-text
+            width: 618px
+            height: 143px
+        &__star
+            &_1
+                width: 257.13px
+                top: -20px
+                right: -37px
+            &_2
+                width: 186.27px
+                left: -94px
+                bottom: 56px
+            &_3
+                width: 186.27px
+                right: -92px
+                bottom: -20px
+
+
+    .center-info
+        p
+            font-size: 16px
+            line-height: 19px
+            margin-bottom: 10px
+        &__title
+            font-size: 20px
+            line-height: 31px
+            margin-left: 45px
+            margin-bottom: 30px
+        &__content
+            display: flex
+            height: 271px
+            gap: 16.1px
+        &__image-wrapper
+            margin-left: 60px
+            width: 285.9px
+            height: 271px
+            padding: 7.21px
+        &__image
+            width: 271.48px
+            height: 256.59px
+        &__text-block
+            padding: 0
+            width: 301px
+            height: 181px
+            margin-bottom: 59px
+        &__bg
+            height: 207px
+            top: 104px
+        &__lines
+            left: -35px
+            top: 2px
+            width: 89px
+        &__btn
+            width: 180px
+            height: 42px
+            border-radius: 15px
+            font-size: 15px
+            margin-top: 12px
+
+
+    .memory
+        padding: 84px 0 139px
+        &__title
+            font-size: 20px
+            margin-left: 45px
+            margin-bottom: 44px
+        &__content
+            display: flex
+            gap: 12px
+        &__text
+            width: 287px
+            margin-left: 60px
+            margin-top: 10px
+            font-size: 16px
+            line-height: 19px
+            padding: 0
+        &__image-wrapper
+            width: 285.9px
+            height: 271px
+        &__image
+            border: 7.21px solid $color-gray-red
+            width: 271.48px
+            height: 256.59px
+        &__flower
+            width: 223.99px
+            top: -132px
+            right: -72px
+        &__bg
+            height: 207px
+            top: 160px
+        &__lines
+            left: -35px
+            top: -17px
+            width: 89px
+        &__btn
+            width: 180px
+            height: 42px
+            border-radius: 15px
+            font-size: 15px
+            margin-top: 12px
+            margin-left: 165px
+
+
+    .feedback
+        padding: 0 68px 171px
+        &__container
+            border: 7px solid $color-red
+            width: 632px
+            height: 266px
+        &__content
+            height: 100%
+            gap: 37px
+            padding-left: 22px
+            padding-top: 1px
+        &__image
+            img
+                width: 264px
+                height: 252px
+        &__text
+            padding: 25px 0 0 0
+            h2
+                width: 295px
+                height: 113px
+                margin-bottom: 5px
+                font-size: 16px
+                line-height: 19px
+            p
+                margin-bottom: 17px
+                font-size: 16px
+        &__star
+            &_1
+                width: 193px
+                left: -22px
+                bottom: 78px
+            &_2
+                width: 134px
+                top: -61px
+                right: 8px
+                transform: rotate(24deg)
+        &__btn
+            width: 165px
+            height: 42px
+            border-radius: 15px
+            font-size: 15px
+
+
+    .footer
+        &__item
+            h3
+                font-size: 16px
+                margin-bottom: 10px
+            p
+                font-size: 16px
+                line-height: 19px
+        &__container
+            display: flex
+            justify-content: space-between
+            align-items: flex-start
+            gap: 15px
+        &__contacts
+            flex: 1
+        &__socials
+            display: flex
+            gap: 12px
+            a
+                width: 46px
+                height: 46px
+                border-radius: 15px
+            img
+                width: 27px
+
+    .scroll-top
+        width: 45px
+        height: 45px
+        left: 693px
+        bottom: 30px
+        img  
+            width: 45px
+            height: 45px
+
+
+
+@media (max-width: 480px)
+
+    .about__container,
+    .center-info__container,
+    .memory__container,
+    .feedback__container,
+    .footer__container
+        width: 100%
+        max-width: 360px
+        padding: 0 10px
+        margin: 0 auto
+
+    .main-section
+        &_nav-container
+            height: 60px
+            padding: 0 16px
+        .nav-menu
+            position: fixed
+            top: 63px
+            left: -100%
+            width: 360px
+            background: $color-blue
+            z-index: 1000
+            overflow-y: auto
+            transition: .3s
+            &_active
+                left: 0
+            &__list-item > a
+                width: 360px
+            &__close
+                &_active
+                    display: none
+
+        .nav-overlay
+            display: none
+
+        .nav-menu__dropdown.active .nav-menu__submenu
+            top: 57px
+            margin: 0
+            padding: 0 0 20px 0
+            gap: 10px
+            box-shadow: none
+
+    .nav-menu__dropdown.active .nav-menu__submenu
+        width: 400px
+
+    .header
+        &__logo-mobile
+            display: block
+            width: 30px
+
+    .main-section .header__actions
+        gap: 20px
+
+    .hamburger
+        span
+            height: 3px
+
+
+    .culture-section
+        &__container
+            display: grid
+            grid-template-columns: 1fr 1fr
+            gap: 4px
+        &__main-image
+            width: 100%
+            display: block
+        &__slider
+            display: grid
+            grid-template-columns: 1fr
+            gap: 4px
+            img
+                width: 100%
+                display: block
+        &__content
+            bottom: 45px
+            width: 360px
+            height: 99px
+            padding: 18px 0 18px 9px
+        &__title
+            font-size: 24px
+            margin: 0
+            line-height: 29px
+            br
+                display: none
+        &__left
+            width: auto
+        &__right
+            display: none
+
+    
+    .events
+        margin-top: 530px
+        &__header
+            margin-bottom: 20px
+        &__title
+            width: 234px
+            height: 34px
+            padding: 0 55px 0 10px
+        &__track
+            gap: 10px
+        &__arrow
+            width: 46px
+            height: 46px
+
+    .event-card
+        width: 259.92px
+        right: 93px
+        &__title
+            font-size: 16px
+
+
+    .about
+        padding: 40px 0
+        p
+            font-size: 15px
+        &__header
+            width: 135px
+            height: 34px
+            margin-bottom: 20px
+            margin-left: -10px
+        &__content
+            display: flex
+            flex-direction: column
+        &__image-wrapper
+            width: 340px
+            height: 322.29px
+            order: -1
+            margin: 0 0 20px
+        &__image
+            width: 322.86px
+            height: 305.14px
+        &__title
+            padding: 6px 51px 3px 10px
+        &__text, &__bottom-text
+            width: 320px
+            margin: 0 10px
+        &__text
+            margin-bottom: 10px
+        &__bottom-text
+            height: 241px
+        &__star
+            &_1
+                width: 186.27px
+                top: -41px
+                right: 17px
+                transform: rotate(-6deg)
+            &_2, &_3
+                display: none
+
+
+
+    .center-info
+        padding: 40px 0
+        &__content
+            flex-direction: column
+        &__title
+            font-size: 20px
+            line-height: 121%
+        &__image-wrapper
+            margin: 0
+        &__image
+            width: 271.48px
+            height: 256.59px
+            margin: 0 auto
+        &__text-block
+            width: 320px
+            height: 154px
+            margin: 0
+        &__lines
+            top: 6px
+            left: -44px
+        &__bg
+            height: 342px
+            top: 277px
+        &__btn
+            margin-top: 50px
+            margin-left: 80px
+            width: 160px
+            height: 42px
+            font-size: 16px
+
+
+    .memory
+        padding-top: 300px
+        &__content
+            flex-direction: column
+        &__image-wrapper
+            order: -1
+            width: 271.48px
+            height: 256.59px
+            margin: 0 auto
+        &__title
+            margin-bottom: 30px
+            font-size: 20px
+            line-height: 121%
+        &__text
+            margin: 0 10px
+            width: 321px
+            font-size: 15px
+        &__bg
+            height: 332px
+            top: 530px
+        &__lines
+            top: -4px
+            left: -44px
+        &__flower
+            width: 146.4px
+            top: -76px
+            right: -51px
+        &__btn
+            margin-top: 50px
+            margin-left: 80px
+            width: 160px
+            height: 42px
+            font-size: 16px
+
+
+    .feedback
+        padding: 0 0 180px
+        &__container
+            width: 360px
+            height: 578px
+            padding: 0
+            border: 5px solid $color-red
+        &__content
+            flex-direction: column
+            width: 350px
+            height: 568px
+            padding: 0
+            gap: 20px
+        &__image
+            order: -1
+            img
+                width: 350px
+                height: 334px
+        &__text
+            padding: 0 14.5px
+            h2
+                width: 321px
+                height: 79px
+                font-size: 15px
+                line-height: 18px
+                margin-bottom: 10px
+            p
+                margin-bottom: 30px
+        &__btn
+            margin-left: 106px
+            width: 110px
+            height: 42px
+            font-size: 16px
+        &__star
+            &_1
+                width: 193px
+                bottom: 83px
+                left: 2px
+            &_2
+                width: 134.36px
+                top: -68px
+                right: -5px
+                transform: rotate(0deg)
+
+
+    .footer
+        padding-bottom: 50px
+        &__container
+            flex-direction: column
+            gap: 20px
+        &__contacts
+            justify-content: center
+        &__item
+            display: flex
+            flex-direction: column
+            align-items: center 
+            h3
+                font-size: 16px
+            p
+                font-size: 16px
+                text-align: center
+        &__socials
+            margin: 0 auto
+            margin-top: 49px
+            gap: 14px
+            a
+                width: 44.34px
+                height: 44.34px
+            img
+                width: 24px
+
+    .scroll-top
+        left: 292px
+        bottom: 23px
+
+// Header aligned to the supplied Figma layout
+.main-section_nav-container
+    max-width: 1160px
+    height: 99px
+    align-items: center
+
+.site-header__brand
+    flex: 0 0 69px
+    width: 69px
+    height: 69px
+    display: flex
+    align-items: center
+
+.header__logo
+    display: block
+    width: 69px
+    height: 69px
+    object-fit: contain
+
+.header__logo-full,
+.header__logo-mobile
+    display: none !important
+
+.nav-menu
+    margin: 0
+    align-self: center
+
+.nav-menu__list
+    align-items: center
+    gap: 40px
+
+.header__login-item
+    white-space: nowrap
+
+.nav-menu__list-item .header__login
+    display: inline-flex
+    align-items: center
+    color: $color-white
+    font-family: Inter
+    font-size: 29px
+    font-weight: 300
+    line-height: 1.2
+    text-decoration: none
+    transition: opacity .2s ease
+    &:hover
+        opacity: .75
+
+@media (max-width: 768px)
+    .main-section_nav-container
+        max-width: 100%
+        height: 60px
+        align-items: center
+
+    .site-header__brand,
+    .header__logo
+        width: 40px
+        height: 40px
+        flex-basis: 40px
+
+    .nav-menu__list .header__login-item
+        display: block
+        width: 100%
+
+    .nav-menu__list .header__login
+        display: block
+        width: 271px
+        padding: 23px 0 23px 30px
+        box-sizing: border-box
+        font-size: 20px
+        font-weight: 300

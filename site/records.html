@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="icons/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="css/reset.css"><link rel="stylesheet" href="css/normalize.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/app.css"><title>Мои записи — Культурный центр «Елизавета Мамонтова»</title><script src="js/script.js" defer></script><script src="js/common.js" defer></script><script src="js/auth.js" defer></script><script src="js/account.js" defer></script></head><body data-access="visitor"><div class="main-section">
+        <div class="main-section__nav-background"></div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="container main-section_nav-container">
+            <header class="site-header__brand">
+                <a href="index.html" aria-label="Культурный центр «Елизавета Мамонтова» — главная">
+                    <img src="icons/Logotip.svg" alt="Логотип культурного центра" class="header__logo">
+                </a>
+            </header>
+            <nav class="main-section__nav nav-menu">
+
+                <button class="nav-menu__close">×</button>
+
+                <ul class="nav-menu__list">
+                    <li class="nav-menu__list-item"><a href="index.html">Главная</a></li>
+                    <li class="nav-menu__list-item nav-menu__dropdown">
+                        <a href="#" class="nav-menu__link">Посетителям</a>
+                        <ul class="nav-menu__submenu">
+                            <li><a href="afisha.html">Афиша</a></li>
+                            <li><a href="clubs.html">Кружки и клубы</a></li>
+                            <li><a href="#">Услуги</a></li>
+                            <li><a href="#">Виртуальная экскурсия</a></li>
+                            <li><a href="#">Наш зал</a></li>
+                            <li><a href="records.html" data-auth-required>Мои записи</a></li>
+                            <li><a href="account.html" data-auth-required>Личный кабинет</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-menu__list-item"><a href="#">О нас</a></li>
+                    <li class="nav-menu__list-item"><a href="#">Контакты</a></li>
+                    <li class="nav-menu__list-item header__login-item"><a class="header__login" href="#login-modal" data-login-open>Войти</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header__actions">
+                <a href="#" class="header__icon">
+                    <img src="icons/visuallyImpaired.svg" alt="">
+                </a>
+                <a href="#" class="header__icon">
+                    <img src="icons/serch.svg" alt="">
+                </a>
+            </div>
+            
+            <div class="nav-overlay"></div>
+            
+        </div>
+    </div><main class="records-page">
+  <section class="records-container">
+    <h1 class="records-title">Мои записи</h1>
+    <div class="records-tabs" role="tablist" aria-label="Категории записей">
+      <button class="records-tab is-active" type="button" data-record-tab="active">Предстоящие</button>
+      <button class="records-tab" type="button" data-record-tab="done">Завершённые</button>
+      <button class="records-tab" type="button" data-record-tab="cancelled">Отменённые</button>
+    </div>
+    <div class="records-list" id="records-list" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="footer">
+
+        <div class="footer__top-line"></div>
+
+        <div class="footer__container">
+
+            <div class="footer__contacts">
+
+                <div class="footer__item">
+                    <h3>Телефон:</h3>
+                    <p>+7 496 543-22-14</p>
+                </div>
+
+                <div class="footer__item">
+                    <h3>Почта:</h3>
+                    <p>centrmamontovoi@yandex.ru</p>
+                </div>
+
+                <div class="footer__item">
+                    <h3>Адрес:</h3>
+                    <p>
+                        Московская область, Сергиево-Посадский городской <br> округ, г. Хотьково, ул.Калинина, д.4-а
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer__socials">
+
+                <a href="#">
+                    <img src="icons/vk.svg" alt="">
+                </a>
+
+                <a href="#">
+                    <img src="icons/telegram.svg" alt="">
+                </a>
+
+                <a href="#">
+                    <img src="icons/ok.svg" alt="">
+                </a>
+
+            </div>
+
+        </div>
+
+        <button class="scroll-top" type="button" aria-label="Наверх">
+            <img src="icons/KnopkaNaverh.svg" alt="">
+        </button>
+
+    </footer>
+<div class="login-modal" id="login-modal" aria-hidden="true">
+  <div class="login-modal__backdrop" data-login-close></div>
+  <section class="login-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <button class="login-modal__close" type="button" aria-label="Закрыть окно" data-login-close>×</button>
+    <form class="login-modal__form" id="header-login-form">
+      <h2 id="login-modal-title">Вход в аккаунт</h2>
+      <label class="login-modal__field">Электронная почта
+        <input type="email" name="email" placeholder="Введите электронную почту" autocomplete="email" required>
+      </label>
+      <label class="login-modal__field">Пароль
+        <span class="login-modal__password">
+          <input type="password" name="password" placeholder="Введите пароль" autocomplete="current-password" required>
+          <button type="button" class="login-modal__eye" aria-label="Показать пароль" title="Показать пароль">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </span>
+      </label>
+      <div class="login-modal__options">
+        <label class="login-modal__remember"><input type="checkbox" name="remember"> <span>Запомнить меня</span></label>
+        <a href="#" class="login-modal__forgot">Забыли пароль?</a>
+      </div>
+      <p class="login-modal__message" aria-live="polite"></p>
+      <button type="submit" class="login-modal__submit">Войти</button>
+      <div class="login-modal__separator"></div>
+      <p class="login-modal__register">Нет аккаунта? <a href="#register-modal" data-register-open>Зарегистрироваться</a></p>
+    </form>
+  </section>
+</div>
+
+
+<div class="register-modal" id="register-modal" aria-hidden="true">
+  <div class="register-modal__backdrop" data-register-close></div>
+  <section class="register-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="register-modal-title">
+    <button class="register-modal__close" type="button" aria-label="Закрыть окно" data-register-close>×</button>
+    <form class="register-modal__form" id="header-register-form">
+      <h2 id="register-modal-title">Регистрация</h2>
+      <div class="register-modal__grid">
+        <label class="register-modal__field">Имя
+          <input name="firstName" placeholder="Введите имя" autocomplete="given-name" required>
+        </label>
+        <label class="register-modal__field">Фамилия
+          <input name="lastName" placeholder="Введите фамилию" autocomplete="family-name" required>
+        </label>
+      </div>
+      <label class="register-modal__field register-modal__field_full">Электронная почта
+        <input type="email" name="email" placeholder="Введите электронную почту" autocomplete="email" required>
+      </label>
+      <div class="register-modal__grid">
+        <label class="register-modal__field">Номер телефона
+          <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+        </label>
+        <label class="register-modal__field">Дата рождения
+          <input type="date" name="birthday" placeholder="ДД.ММ.ГГГГ">
+        </label>
+      </div>
+      <div class="register-modal__grid">
+        <label class="register-modal__field">Пароль
+          <span class="register-modal__password">
+            <input type="password" name="password" minlength="6" placeholder="Придумайте пароль" autocomplete="new-password" required>
+            <button type="button" class="register-modal__eye" aria-label="Показать пароль">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <label class="register-modal__field">Пароль
+          <span class="register-modal__password">
+            <input type="password" name="confirm" minlength="6" placeholder="Повторите пароль" autocomplete="new-password" required>
+            <button type="button" class="register-modal__eye" aria-label="Показать пароль">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+      </div>
+      <label class="register-modal__consent">
+        <input type="checkbox" name="consent" required>
+        <span>Я согласен(на) на <a href="#" class="register-modal__policy">обработку персональных данных</a></span>
+      </label>
+      <p class="register-modal__message" aria-live="polite"></p>
+      <button type="submit" class="register-modal__submit">Зарегистрироваться</button>
+      <div class="register-modal__separator"></div>
+      <p class="register-modal__login">Уже есть аккаунт? <a href="#login-modal" data-switch-to-login>Войти</a></p>
+    </form>
+  </section>
+</div>
+
+</body></html>

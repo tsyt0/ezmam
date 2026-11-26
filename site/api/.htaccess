@@ -1,0 +1,4 @@
+# Служебные файлы нельзя открывать напрямую из браузера
+<FilesMatch "^(config|db)\.php$">
+    Require all denied
+</FilesMatch>

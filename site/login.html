@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" href="icons/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="css/reset.css"><link rel="stylesheet" href="css/normalize.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/app.css"><title>Вход — Культурный центр «Елизавета Мамонтова»</title><script src="js/script.js" defer></script><script src="js/common.js" defer></script><script src="js/auth.js" defer></script></head><body data-access="guest"><div class="main-section">
+        <div class="main-section__nav-background"></div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="container main-section_nav-container">
+            <header class="site-header__brand">
+                <a href="index.html" aria-label="Культурный центр «Елизавета Мамонтова» — главная">
+                    <img src="icons/Logotip.svg" alt="Логотип культурного центра" class="header__logo">
+                </a>
+            </header>
+            <nav class="main-section__nav nav-menu">
+
+                <button class="nav-menu__close">×</button>
+
+                <ul class="nav-menu__list">
+                    <li class="nav-menu__list-item"><a href="index.html">Главная</a></li>
+                    <li class="nav-menu__list-item nav-menu__dropdown">
+                        <a href="#" class="nav-menu__link">Посетителям</a>
+                        <ul class="nav-menu__submenu">
+                            <li><a href="afisha.html">Афиша</a></li>
+                            <li><a href="clubs.html">Кружки и клубы</a></li>
+                            <li><a href="#">Услуги</a></li>
+                            <li><a href="#">Виртуальная экскурсия</a></li>
+                            <li><a href="#">Наш зал</a></li>
+                            <li><a href="records.html" data-auth-required>Мои записи</a></li>
+                            <li><a href="account.html" data-auth-required>Личный кабинет</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-menu__list-item"><a href="#">О нас</a></li>
+                    <li class="nav-menu__list-item"><a href="#">Контакты</a></li>
+                    <li class="nav-menu__list-item header__login-item"><a class="header__login" href="#login-modal" data-login-open>Войти</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header__actions">
+                <a href="#" class="header__icon">
+                    <img src="icons/visuallyImpaired.svg" alt="">
+                </a>
+                <a href="#" class="header__icon">
+                    <img src="icons/serch.svg" alt="">
+                </a>
+            </div>
+            
+            <div class="nav-overlay"></div>
+            
+        </div>
+    </div><main class="portal-page"><section class="auth-layout"><div class="auth-photo"><div><h1>Культурный центр<br>«Елизавета Мамонтова»</h1><p>Откройте для себя мир искусства, творчества и вдохновения</p></div></div><div class="auth-panel"><form class="portal-form" id="login-form"><h2>Вход в аккаунт</h2><label>Электронная почта<input type="email" name="email" placeholder="Введите электронную почту" required></label><label>Пароль<input type="password" name="password" placeholder="Введите пароль" required></label><div class="form-line"><label class="check-label"><input type="checkbox" name="remember"> Запомнить меня</label><a href="#" id="forgot-link">Забыли пароль?</a></div><button class="portal-button" type="submit">Войти</button><p class="form-message" id="login-message" aria-live="polite"></p><p class="auth-switch">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p></form></div></section></main><footer class="footer">
+
+        <div class="footer__top-line"></div>
+
+        <div class="footer__container">
+
+            <div class="footer__contacts">
+
+                <div class="footer__item">
+                    <h3>Телефон:</h3>
+                    <p>+7 496 543-22-14</p>
+                </div>
+
+                <div class="footer__item">
+                    <h3>Почта:</h3>
+                    <p>centrmamontovoi@yandex.ru</p>
+                </div>
+
+                <div class="footer__item">
+                    <h3>Адрес:</h3>
+                    <p>
+                        Московская область, Сергиево-Посадский городской <br> округ, г. Хотьково, ул.Калинина, д.4-а
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer__socials">
+
+                <a href="#">
+                    <img src="icons/vk.svg" alt="">
+                </a>
+
+                <a href="#">
+                    <img src="icons/telegram.svg" alt="">
+                </a>
+
+                <a href="#">
+                    <img src="icons/ok.svg" alt="">
+                </a>
+
+            </div>
+
+        </div>
+
+        <button class="scroll-top" type="button" aria-label="Наверх">
+            <img src="icons/KnopkaNaverh.svg" alt="">
+        </button>
+
+    </footer></body></html>
